@@ -454,7 +454,7 @@ try {
     await sleep(500);
   });
 
-  await check('FC-TAB-32', 'a private window: allowed in Firefox, yet in no list, count or reach without a grant of its own', async (n) => {
+  await check('FC-TAB-32', 'a private window is out of reach: the add-on does not run there', async (n) => {
     const others = (await c.call('tabs_context')).data.otherTabs;
     await f.m.send('Marionette:SetContext', { value: 'chrome' });
     await sb.eval('const { workflows } = await browser.storage.local.get("workflows"); workflows.push({ id: "old", title: "Old one", origin: arguments[0], created: 1, steps: [{ kind: "fill", role: "textbox", name: "Slow", nth: 0, of: 1, value: "OLD-TEXT-MARK" }] }); await browser.storage.local.set({ workflows }); return 1', A.origin);
@@ -468,29 +468,16 @@ try {
     const all = await sb.eval('return (await browser.tabs.query({})).map((t) => [t.id, t.incognito])');
     const priv = all.find((t) => t[1])?.[0];
     n(`the add-on itself sees ${JSON.stringify(all)}`);
-    assert.ok(priv !== undefined, 'Firefox lets the add-on see the private tab');
+    assert.equal(priv, undefined, 'the add-on sees no private tab, also when the install asks for private windows');
+    assert.equal(await sb.eval('return (await browser.windows.getAll()).filter((w) => w.incognito).length'), 0);
+    assert.equal(await sb.eval('return browser.extension.isAllowedIncognitoAccess()'), false);
     await c.call('connection_status');
     await c.call('tabs_context'); // session_ended
-    assert.equal((await c.call('tabs_context')).data.otherTabs, all.filter((t) => !t[1]).length);
+    assert.equal((await c.call('tabs_context')).data.otherTabs, all.length);
     n(`otherTabs before ${others}`);
-    for (const tool of ['read_page', 'tabs_close', 'list_frames']) assert.equal((await c.call(tool, { tabId: priv })).code, 'no_grant', tool);
     await f.select(handle);
-    await f.navigate(`${A.origin}/second`);
-    await sb.open();
-    await until('private row', () => sb.eval('return !document.querySelector("#private-row").hidden'));
-    await sb.attach('driver', 'read', null);
-    assert.match(await sb.text('#message'), /not_allowed.*private/);
-    await sb.click('#private-ok');
-    await sb.attach('driver', 'read', null);
-    n(await sb.text('#message'));
-    assert.match((await c.call('read_page', { tabId: priv })).text, /Second page/);
-    assert.equal((await c.call('computer', { action: 'left_click', tabId: priv, ref: 'ref_x_1' })).code, 'read_only_grant');
-    const { log } = await sb.eval('return await browser.storage.local.get("log")');
-    assert.ok(!JSON.stringify(log.slice(-4)).includes('localhost'), 'the stored log holds no origin of a private tab');
-    await f.m.send('Marionette:SetContext', { value: 'content' });
     await f.m.send('WebDriver:CloseWindow');
     await f.select(first);
-    assert.equal((await c.call('read_page', { tabId: priv })).code, 'no_grant');
   });
 
   await check('FC-AGT-07', 'a text that an earlier version stored: kept, unused and hidden until the user decides', async (n) => {

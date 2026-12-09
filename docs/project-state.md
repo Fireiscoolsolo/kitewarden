@@ -2,6 +2,10 @@
 
 Handoff after Prompt 7, the release audit (2026-11-25). Requirements, evidence and class per capability: [feature-parity.md](feature-parity.md), "Release audit". For users: [SETUP.md](SETUP.md). Building and testing: [DEVELOPMENT.md](DEVELOPMENT.md). Signing and distribution: [RELEASE.md](RELEASE.md). Decisions D1 to D9 hold. Prompt 6 widened FC-INST-14 (a bundle for Claude Desktop). Prompt 5 widened four rows in the user's words (FC-CONN-25, FC-AGT-11, FC-AGT-15, FC-DBG-06) and narrowed one (FC-DATA-01: no HttpOnly value and no token ever).
 
+## Since the handoff
+
+2026-12-08: the Firefox add-on **1.0.1** was signed by Mozilla (unlisted, SHA-256 1fe890f8…); its files are those of `dist/extension` (the manifest reformatted) and it has no `NOTICE.txt`. 1.0.1 sets `incognito: not_allowed`, because the policy of 2026-12-01 (6.3) forbids storing data of private browsing and a private tab could reach the transcripts of Claude Code and a permission kept by Firefox. 1.0.0 was signed too (c8982620…) and not released. The private-tab code in the router and the sidebar stays as a second guard; FC-TAB-32 now checks that the add-on sees no private tab. On 1.0.1: units 130, integration 54, install 21, packaged 14, firefox 33, companion 27, control 24, audit 26, advanced 20, developer 4 passed; lint 0/0/0. With the signed file in Firefox 161.0.1, headless, disposable profile, Claude Code a test double, by a one-off script not in Git: permanent install, one approved click, a restart with session restore (add-on stays, no grant, paused, helper reconnects, chat goes on) and uninstall, 5 of 5. That closes AC-06, which the tables below still list as open. The chat is saved a moment after a message, so a forced quit right after one can lose it (seen in 3 of 7 runs of 1.0.1 and 1 of 8 of 1.0.0, where nothing but the manifest differs; no loss in 4 runs with 3 s before the quit). Not published.
+
 ## Verdicts
 
 | Use | Verdict | What the evidence supports | Still blocked |

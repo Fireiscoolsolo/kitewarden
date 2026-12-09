@@ -1,11 +1,12 @@
 # Changelog
 
-## 1.0.0 (not released yet)
+## 1.0.1 (2026-12-08)
 
 The first public version.
 
 - **Name and IDs.** The product is Kitewarden (formerly Firefox Companion). The add-on IDs are `firefox@fireiscoolsolo.github.io` and `thunderbird@fireiscoolsolo.github.io`. Earlier test builds used other IDs, so remove them in `about:addons` and run the new setup program.
 - **Updates.** The Firefox add-on checks https://fireiscoolsolo.github.io/kitewarden/updates.json for newer versions.
+- **Private windows.** Kitewarden does not run in them: what Claude reads can be kept by your Claude app, and Mozilla does not allow data of private browsing to be stored.
 - **Bookmarks.** Turning on the Bookmarks switch now also asks Firefox for the optional "bookmarks" data permission, because Claude then receives bookmark titles and addresses.
 - **Before Connect.** The sidebar says what goes where: Claude sees only the tabs you attach, and what it reads goes to Anthropic through your own Claude app.
 - **The sidebar chat is experimental.** It runs your own signed-in Claude Code.

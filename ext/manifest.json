@@ -1,9 +1,9 @@
 {
   "manifest_version": 2,
   "name": "Kitewarden",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Connects the tabs you choose to Claude on this computer.",
-  "incognito": "spanning",
+  "incognito": "not_allowed",
   "browser_specific_settings": {
     "gecko": {
       "id": "firefox@fireiscoolsolo.github.io",

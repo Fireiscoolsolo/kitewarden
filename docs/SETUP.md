@@ -1,22 +1,22 @@
 # Kitewarden: setup and troubleshooting
 
-Kitewarden needs Windows 11 and Firefox 160 or later. It is not signed yet, so Firefox release loads the add-on only for one run ("Load the add-on"). It is not made or supported by Mozilla or Anthropic.
+Kitewarden needs Windows 11 and Firefox 160 or later. It is not made or supported by Mozilla or Anthropic.
 
 ## What you have
 
 | File | What it is |
 |---|---|
 | `KitewardenSetup-<version>.exe` | Installs, upgrades, checks and removes the helper, for your Windows user only |
-| `kitewarden-<version>-unsigned.xpi` | The add-on for everyday Firefox |
+| `kitewarden-<version>.xpi` | The add-on for everyday Firefox, signed by Mozilla |
 | `kitewarden-<version>.mcpb` | For Claude Desktop |
-| `optional\kitewarden-optional-<version>.zip` | Programs that you start yourself: isolated Firefox, Windows input, remote link. Nothing of it is installed |
-| `optional\kitewarden-mail-<version>-unsigned.xpi` | A separate add-on for Thunderbird |
+| `kitewarden-optional-<version>.zip` | Optional. Programs that you start yourself: isolated Firefox, Windows input, remote link. Nothing of it is installed |
+| `kitewarden-mail-<version>-unsigned.xpi` | Optional. A separate add-on for Thunderbird |
 | `SHA256SUMS.txt`, `CONTENTS.txt`, `NOTICE.txt` | Checksums of these files and of what is inside them; licensing and trademarks |
 
 Check a file before you use it. The value must be the one in `SHA256SUMS.txt`, taken from a place you trust:
 
 ```powershell
-Get-FileHash .\KitewardenSetup-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\KitewardenSetup-1.0.1.exe -Algorithm SHA256
 ```
 
 ## Install the helper
@@ -35,26 +35,26 @@ It changes no Firefox profile, no Firefox setting, no PATH, and starts nothing a
 Without questions, for scripts:
 
 ```powershell
-.\KitewardenSetup-1.0.0.exe install --dry-run
+.\KitewardenSetup-1.0.1.exe install --dry-run
 ```
 
 ```powershell
-.\KitewardenSetup-1.0.0.exe install
+.\KitewardenSetup-1.0.1.exe install
 ```
 
 Further options: `--home <folder>` for another folder, `--claude-code` to register with Claude Code, `--thunderbird` for the mail add-on. Exit code 0 is done, 1 failed and undone, 2 a wrong option, 3 installed but Claude Code was not changed.
 
 ## Load the add-on
 
-Firefox release installs only add-ons that Mozilla has signed. Until then:
+Open `about:addons`, press the gear, choose **Install Add-on From File** and pick `kitewarden-<version>.xpi`.
 
-1. Open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on and pick the `.xpi` file.
-2. It is gone after a restart of Firefox; load it again. Do not turn off signature checks for this.
+A build of your own is unsigned (`-unsigned.xpi`): load it at `about:debugging#/runtime/this-firefox` with Load Temporary Add-on. It is gone after a restart of Firefox. Do not turn off signature checks for this.
 
 Then open the sidebar with the toolbar button and press **Connect**. If the helper is not installed yet, the sidebar says so and connects by itself once it is.
 
 ## Permissions
 
+- Kitewarden does not run in private windows.
 - At install: tabs, storage, the active tab, native messaging, and containers (Firefox does not allow that one as optional).
 - Firefox asks for a site when you attach the first tab of it. Declining attaches nothing.
 - Bookmarks, history, downloads, names of tab groups, requests, cookies and writing to the clipboard are optional and off. Nothing can read the clipboard.
@@ -112,7 +112,7 @@ Extract the optional zip to a folder of your choice. Each program works with the
 Run the check first. It names each problem with its fix and prints no key:
 
 ```powershell
-.\KitewardenSetup-1.0.0.exe doctor --claude-code
+.\KitewardenSetup-1.0.1.exe doctor --claude-code
 ```
 
 | You see | Do |
@@ -133,4 +133,4 @@ Run the check first. It names each problem with its fix and prints no key:
 | Client: site_blocked | A site rule of yours. Tabs, Site rules |
 | Client: rate_limited | More than 120 calls of one client in a minute; the message says how long to wait |
 | Sidebar: Settings cannot be read | Restart Firefox. If it stays, press Reset the site rules; nothing else is deleted |
-| Add-on gone after a restart | Expected until it is signed |
+| Add-on gone after a restart | Expected for an unsigned build; install the signed `.xpi` |
