@@ -1,4 +1,5 @@
 Kitewarden
+Copyright (c) 2026 Fireiscoolsolo
 
 License
   This covers every file of this software, its icons and pictures included:
