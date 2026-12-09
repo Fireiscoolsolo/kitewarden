@@ -105,7 +105,7 @@ Settings, Apps, Kitewarden, Uninstall, or choose `u` in the setup program. It re
 
 ## Optional parts
 
-Extract the optional zip to a folder of your choice. Each program works with the installed helper and does nothing until you start it and press Turn on under Advanced; it is off again when it ends. `node backends\isolated.mjs`, `node backends\input.mjs`, `node remote\gateway.mjs`. The other computer of a remote link needs the folder `remote` alone. For Thunderbird 140 or later: `install --thunderbird`, then load the mail `.xpi` in Thunderbird the same way. Thunderbird itself was not tested yet, nor a remote link between two computers.
+Extract the optional zip to a folder of your choice. Each program works with the installed helper and does nothing until you start it and press Turn on under Advanced; it is off again when it ends. `node backends\isolated.mjs`, `node backends\input.mjs`, `node remote\gateway.mjs`. The other computer of a remote link needs the folder `remote` alone. For Thunderbird 140 or later: `install --thunderbird`, then in Thunderbird open Add-ons and Themes, choose the gear, Install Add-on From File, and pick the mail `.xpi`. Thunderbird 161 accepts the unsigned file and keeps it after a restart; on the add-on's page tick the accounts you share. It was run in Thunderbird 161 with made-up mail only, not with a real account. A remote link between two computers was not tested yet.
 
 ## Troubleshooting
 

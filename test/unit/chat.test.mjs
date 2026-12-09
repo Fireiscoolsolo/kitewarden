@@ -454,3 +454,17 @@ test('saved prompts: named, with blanks, replaced only when said so, kept in the
   assert.deepEqual([again.list, data.prompts], [[], []]);
   assert.equal(grants.all.length, 0);
 });
+
+test('a sent message and a finished reply are stored at once, streaming text only after the delay', async () => {
+  const c = chats.create();
+  chats.send(c.id, 'hello');
+  await tick();
+  assert.ok(JSON.stringify(data).includes('hello'), 'the sent message is stored without waiting');
+  init();
+  stream('m1', 'partial');
+  await tick();
+  assert.ok(!JSON.stringify(data).includes('partial'), 'streaming text waits for the timer');
+  result();
+  await tick();
+  assert.ok(JSON.stringify(data).includes('partial'), 'the finished reply is stored at once');
+});

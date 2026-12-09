@@ -321,6 +321,7 @@ export class Chats {
     c.running = true;
     this.#last.set(c.id, msg);
     this.#push(c.id, { type: 'user', text: msg.text, files: msg.files.map(({ kind, name, size }) => ({ kind, name, size })) });
+    this.#save(c.id, true);
     this.#runs.set(run.id, run);
     this.post({ type: 'chat_run', run: run.id, session: c.claude, resume: c.started, model: c.model, extras: c.extras, tools: run.tools, ticket: run.ticket, input: this.#input(msg) });
   }
@@ -451,7 +452,7 @@ export class Chats {
     } else if (e.type === 'rate_limit_event' && e.rate_limit_info?.status === 'rejected') {
       this.#note(c.id, 'warn', 'The usage limit of your Claude account is reached for now.');
     } else return;
-    this.#save(c.id);
+    this.#save(c.id, e.type === 'result');
   }
 
   #failed(run, c, text) {
@@ -474,7 +475,7 @@ export class Chats {
       } else if (m.error === 'claude_missing') this.#failed(run, c, `Claude Code was not found. Install it, or add it to PATH and restart Firefox. (${detail})`);
       else this.#failed(run, c, `Claude Code ended without a result (exit code ${m.code}). ${this.#outcome(run)} ${detail}`.trim());
     }
-    this.#save(c.id);
+    this.#save(c.id, true);
     if (!run.stopped && !run.failed) this.#following(c.id);
   }
 
@@ -508,10 +509,12 @@ export class Chats {
     for (const i of this.#items.get(id) ?? []) if (i.type === 'tool' && i.state === 'running') i.state = 'unknown';
   }
 
-  #save(id) {
+  /** Streaming text is saved at most every SAVE_MS; a sent message and a finished reply at once, so a forced close loses neither. */
+  #save(id, now = false) {
     if (id) this.#dirty.add(id);
     this.onChange();
-    this.#timer ??= this.setTimer(() => this.flushStore(), SAVE_MS);
+    if (now) this.flushStore();
+    else this.#timer ??= this.setTimer(() => this.flushStore(), SAVE_MS);
   }
 
   flushStore() {
