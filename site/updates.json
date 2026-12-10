@@ -3,6 +3,11 @@
     "firefox@fireiscoolsolo.github.io": {
       "updates": [
         {
+          "version": "1.0.2",
+          "update_link": "https://github.com/Fireiscoolsolo/kitewarden/releases/download/v1.0.2/kitewarden-1.0.2.xpi",
+          "update_hash": "sha256:fdfa564fc10520e7155ea7746852276c9b3386c81608873b7085a5c1ecbc8ffb"
+        },
+        {
           "version": "1.0.1",
           "update_link": "https://github.com/Fireiscoolsolo/kitewarden/releases/download/v1.0.1/kitewarden-1.0.1.xpi",
           "update_hash": "sha256:1fe890f8c6129f700b26286fd6d31411e69c81e73f91e9ae11c3d499db9f0574"

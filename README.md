@@ -10,7 +10,7 @@ Website: [fireiscoolsolo.github.io/kitewarden](https://fireiscoolsolo.github.io/
 
 ## Status
 
-Version 1.0.1 ([changes](CHANGELOG.md)), from the [GitHub releases](https://github.com/Fireiscoolsolo/kitewarden/releases). Works on Windows 11 with Firefox 160 or later. The Firefox add-on is signed by Mozilla and self-distributed, not listed on addons.mozilla.org; the setup program is not signed ([what is open](docs/project-state.md)).
+Version 1.0.2 ([changes](CHANGELOG.md)), from the [GitHub releases](https://github.com/Fireiscoolsolo/kitewarden/releases). Works on Windows 11 with Firefox 160 or later. The Firefox add-on is signed by Mozilla and self-distributed, not listed on addons.mozilla.org; the setup program is not signed ([what is open](docs/project-state.md)).
 
 ## How it works
 
