@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.0.2 (2026-12-10)
 
 - **Chat saving.** A sent message and a finished reply are stored at once, so closing Firefox right after them no longer loses the last message. Text that is still streaming is stored every half second.
 - `NOTICE.txt` names the copyright holder, and `docs/SETUP.md` says how to install the Thunderbird add-on.
