@@ -1,6 +1,6 @@
 # Signing and distribution
 
-The Firefox add-on 1.0.1 was signed by Mozilla (unlisted) on 2026-12-08; nothing is published yet. 1.0.0 was signed the same day and withdrawn before release, because `incognito: spanning` could store data of private windows (policy 6.3); 1.0.1 has `incognito: not_allowed`. This is the path, and what has to be decided before. Only the owner can take these steps: they need accounts, keys and agreements.
+The Firefox add-on is signed by Mozilla (unlisted) and published on GitHub: 1.0.1 was signed on 2026-12-08 and released on 2026-12-09, 1.0.2 was signed and released on 2026-12-10. 1.0.0 was signed on 2026-12-08 and withdrawn before release, because `incognito: spanning` could store data of private windows (policy 6.3); from 1.0.1 the add-on has `incognito: not_allowed`. This is the path, and what has to be decided before. Only the owner can take these steps: they need accounts, keys and agreements.
 
 ## Requirements, read on 2026-11-24 and again on 2026-11-25
 
